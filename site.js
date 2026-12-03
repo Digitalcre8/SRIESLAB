@@ -216,7 +216,7 @@
     });
 
     // slow parallax inside image frames
-    document.querySelectorAll('.cs-fig img, .feat .img img, .ph-img img, .ov-img img, .ov-img video, .cta > img, .cta > video, .vt > img, .vt > video, .how .img img, .how .img video, .hw-media video, .ac img, .stat.img > img').forEach(function(im){
+    document.querySelectorAll('.cs-fig img, .feat .img img, .ph-img img, .ov-img > img, .ov-img > video, .cta > img, .cta > video, .vt > img, .vt > video, .how .img img, .how .img video, .hw-media video, .ac img, .stat.img > img').forEach(function(im){
       gsap.fromTo(im,{yPercent:-6,scale:1.14},{yPercent:6,scale:1.14,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}});
     });
 
@@ -281,4 +281,27 @@
   if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',relayout);
   document.querySelectorAll('img').forEach(function(im){if(!im.complete)im.addEventListener('load',relayout,{once:true});});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(start);else start();
+})();
+
+// before-and-after slider
+(function(){
+  var hb=document.getElementById('hb');if(!hb)return;
+  var r=hb.querySelector('input'),tb=hb.querySelector('.hb-tb'),ta=hb.querySelector('.hb-ta');
+  var set=function(p){p=Math.max(0,Math.min(100,p));hb.style.setProperty('--p',p+'%');r.value=p;tb.style.opacity=p<12?0:1;ta.style.opacity=p>88?0:1;};
+  var anim=null,touched=false;
+  var stop=function(){touched=true;if(anim){cancelAnimationFrame(anim);anim=null;}};
+  r.addEventListener('input',function(){stop();set(+r.value);});
+  hb.addEventListener('pointerdown',function(){stop();hb.classList.add('drag');});
+  addEventListener('pointerup',function(){hb.classList.remove('drag');});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+  var keys=[[0,50],[1100,50],[2300,8],[3100,8],[4500,92],[5300,92],[6500,50]];
+  var play=function(){
+    if(reduce||touched)return;
+    var t0=performance.now();
+    var step=function(now){var t=(now-t0)%7700,p=50;for(var i=1;i<keys.length;i++){var a=keys[i-1],b=keys[i];if(t<=b[0]){p=a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));break;}}set(p);anim=requestAnimationFrame(step);};
+    anim=requestAnimationFrame(step);
+  };
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!anim)play();}else if(anim){cancelAnimationFrame(anim);anim=null;}});},{threshold:.4}).observe(hb);
+  set(50);
 })();
