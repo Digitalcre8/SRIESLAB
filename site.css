@@ -1286,3 +1286,10 @@ a.rs-card:hover .circle{background:var(--ink);color:var(--paper)}
 @media (max-width:640px){.gd-facts,.gd-case{grid-template-columns:1fr}.gd-case-img{min-height:0;aspect-ratio:16/10}.gd-hero-img{aspect-ratio:4/3}}
 .rs-ah .rs-meta{justify-self:stretch;width:100%}
 .rs-ah .c{max-width:none}.rs-ah h1{max-width:900px}
+.rs-src{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.rs-src .mono{color:var(--muted)}
+.rs-src ul{padding-left:1.1em;gap:6px}
+.rs-src li,.rs-src a{font-size:14px;color:var(--text-2)}
+.rs-text a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
+.rs-text h2{scroll-margin-top:110px}
+.rs-side li a{color:inherit;text-decoration:none}.rs-side li a:hover{color:var(--ink)}

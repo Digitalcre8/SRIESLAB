@@ -13,3 +13,8 @@
   to = "/packages.html"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/resource-article.html"
+  to = "/insight-investor-visibility.html"
+  status = 301
