@@ -316,3 +316,12 @@
   function fromHash(){var h=location.hash;set(h==='#insights'?'insight':h==='#guides'?'guide':'all');}
   window.addEventListener('hashchange',fromHash);fromHash();
 })();
+
+/* guide contents: highlight the section in view */
+(function(){
+  var toc=document.querySelector('.gd-toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links=[].slice.call(toc.querySelectorAll('a')),map={};
+  links.forEach(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)map[el.id]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];if(a)a.classList.add('on');}});},{rootMargin:'-20% 0px -70% 0px'});
+  Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});
+})();
