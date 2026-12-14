@@ -1284,3 +1284,5 @@ a.rs-card:hover .circle{background:var(--ink);color:var(--paper)}
 .gd-svcs span:last-child{color:var(--text-2);font-size:15px}
 @media (max-width:960px){.gd-hero-in,.gd-layout{grid-template-columns:1fr}.gd-toc{position:static;background:var(--white);border-radius:16px;padding:20px 22px}.gd-svcs{grid-template-columns:1fr}}
 @media (max-width:640px){.gd-facts,.gd-case{grid-template-columns:1fr}.gd-case-img{min-height:0;aspect-ratio:16/10}.gd-hero-img{aspect-ratio:4/3}}
+.rs-ah .rs-meta{justify-self:stretch;width:100%}
+.rs-ah .c{max-width:none}.rs-ah h1{max-width:900px}
