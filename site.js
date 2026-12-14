@@ -305,3 +305,14 @@
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!anim)play();}else if(anim){cancelAnimationFrame(anim);anim=null;}});},{threshold:.4}).observe(hb);
   set(50);
 })();
+
+/* resources filter (All / Insights / Guides), linked to #insights and #guides */
+(function(){
+  var bar=document.querySelector('.rs-filter');if(!bar)return;
+  var btns=[].slice.call(bar.querySelectorAll('button')),cards=[].slice.call(document.querySelectorAll('.rs-grid:not(.rs-rel) .rs-card'));
+  function set(f){btns.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-f')===f?'true':'false');});
+    cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-kind')===f);c.classList.toggle('rs-big',f==='all'&&c===cards[0]);});}
+  btns.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');set(f);try{history.replaceState(null,'',f==='all'?location.pathname:'#'+(f==='insight'?'insights':'guides'));}catch(e){}});});
+  function fromHash(){var h=location.hash;set(h==='#insights'?'insight':h==='#guides'?'guide':'all');}
+  window.addEventListener('hashchange',fromHash);fromHash();
+})();
