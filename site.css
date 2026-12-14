@@ -985,7 +985,7 @@ a.circle{text-decoration:none}
 .field .optl{color:var(--muted);font-size:13px;margin-left:4px}
 .ct-intro .sub + .sub{margin-top:-8px}
 .fl .ftag.sm{font-size:16px;line-height:1.45;color:var(--text-2);max-width:40ch}
-#dd-studio .dd-feat{min-height:0}
+#dd-studio .dd-feat,#dd-resources .dd-feat{min-height:0}
 .hx-sub{max-width:52ch;color:var(--text-2);font-size:clamp(16px,1.3vw,19px);line-height:1.5;margin:18px auto 22px;text-wrap:balance}
 .hx-head .actions{margin-bottom:8px}
 .appr-p{color:var(--on-dark);font-size:17px;line-height:1.6;margin:0;max-width:52ch}
