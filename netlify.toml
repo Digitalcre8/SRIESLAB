@@ -18,3 +18,8 @@
   from = "/resource-article.html"
   to = "/insight-investor-visibility.html"
   status = 301
+
+[[redirects]]
+  from = "/resource-guide.html"
+  to = "/guide-biotech-pitch-deck.html"
+  status = 301
